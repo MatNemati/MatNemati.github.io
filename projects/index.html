@@ -1,55 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sample Projects · Matin Nemati</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:48px 6vw;font-family:'Inter',sans-serif;color:#22304d;
-  background:radial-gradient(circle at 12% 18%,#c9d4ea 0,transparent 38%),radial-gradient(circle at 88% 72%,#e6d9b8 0,transparent 42%),#faf7ef;background-attachment:fixed}
-main{max-width:1100px;margin:auto}
-h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(2rem,5vw,2.8rem);margin:24px 0 32px}
-.back{color:#22304d;font-size:.9rem}
-.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
-.card{display:block;padding:10px;border-radius:18px;text-decoration:none;color:inherit;
-  background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.85);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  box-shadow:0 18px 40px -22px rgba(34,48,77,.35);transition:transform .25s,background .25s}
-.card:hover,.card:focus-visible{transform:translateY(-4px);background:rgba(255,255,255,.7)}
-.view{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:10px;background:#fff}
-iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
-h2{font-size:1rem;font-weight:500;margin:14px 8px 6px}
-@media (prefers-reduced-motion:reduce){.card{transition:none}}
-</style>
+<meta name="theme-color" content="#faf7ef">
+<link rel="canonical" href="https://matnemati.ir/projects/">
+<link rel="icon" href="/assets/portfolio/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<link href="/assets/portfolio/site.css" rel="stylesheet">
+<script defer src="/assets/portfolio/site.js"></script>
+
 </head>
-<body>
-<main>
-  <a class="back" href="../">Back to home</a>
-  <h1>Sample Projects</h1>
-  <div class="grid" id="grid"></div>
-</main>
-<script>
-// [folder name, title shown on the card]
-var projects = [
-  ['basilico','Basilico'],['clothing-rail','Clothing Rail'],['digital-agency','Digital Agency'],
-  ['lumina-slider','Lumina Slider'],['maison','Maison'],['matnemati-studio','MatNemati Studio'],
-  ['naturally','Naturally'],['outbox','Outbox'],['sales-dashboard','Sales Dashboard'],['sneaker-hero','Sneaker Hero']
-];
-var ro = new ResizeObserver(function(list){
-  list.forEach(function(e){ e.target.firstChild.style.transform = 'scale(' + e.contentRect.width / 1280 + ')'; });
-});
-projects.forEach(function(p){
-  var a = document.createElement('a');
-  a.className = 'card';
-  a.href = './' + p[0] + '/';
-  a.innerHTML = '<div class="view"><iframe loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div><h2></h2>';
-  a.querySelector('iframe').src = a.href;
-  a.querySelector('h2').textContent = p[1];
-  document.getElementById('grid').appendChild(a);
-  ro.observe(a.querySelector('.view'));
-});
-</script>
+<body class="catalog">
+<main class="stage"><header><a class="back" href="/"><span aria-hidden="true">←</span> Matin Nemati</a><h1>Sample Projects</h1></header><nav class="choices" aria-label="Project categories"><a href="/projects/websites/" class="choice"><svg width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h24v20H4z M4 11h24M8 8h.3m3 0h.3M9 16h6v5H9zM19 16h4m-4 4h3"/></svg>
+<div><h2>Websites</h2><p>Ten live demos, from storefronts to a sales dashboard.</p></div><span class="next" aria-hidden="true">→</span></a>
+<a href="/projects/data/" class="choice"><svg width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 26h24M8 22v-6m7 6V12m7 10v-8M5 11l9-6 7 3 6-5"/></svg>
+<div><h2>Data &amp; Machine Learning</h2><p>Activity recognition, sleep analysis and retail data.</p></div><span class="next" aria-hidden="true">→</span></a>
+<a href="/research.html" class="choice"><svg width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16h5l3-6 4 14 4-20 4 16 3-7 2 3h3"/></svg>
+<div><h2>Neuroscience &amp; Signals</h2><p>Working memory, EEG, fNIRS and signal processing.</p></div><span class="next" aria-hidden="true">→</span></a>
+<a href="/projects/product/" class="choice"><svg width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h9v8H3z M20 4h9v8h-9zM20 20h9v8h-9z M12 16h4V8h4m-4 8v8h4"/></svg>
+<div><h2>Business &amp; Product</h2><p>Coapt Academy and the Cortense sleep monitoring proposal.</p></div><span class="next" aria-hidden="true">→</span></a>
+<a href="/projects/programming/" class="choice"><svg width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9 3 16l7 7M22 9l7 7-7 7M19 5l-6 22"/></svg>
+<div><h2>Programming</h2><p>Financial Tracker, a desktop app built with Python and Tkinter.</p></div><span class="next" aria-hidden="true">→</span></a>
+</nav></main>
+<footer id="contact"><div><a href="/">Matin Nemati</a> <span>·</span> <a href="/resume/">Resume</a> <span>·</span> <a href="/academics.html">Academics</a> <span>·</span> <a href="/projects/">Projects</a></div>
+<a href="mailto:MatNemati@gmail.com">MatNemati@gmail.com</a></footer>
 </body>
 </html>

@@ -1,294 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resume | Matin Nemati</title>
+<meta name="theme-color" content="#faf7ef">
+<link rel="canonical" href="https://matnemati.ir/resume/">
+<link rel="icon" href="/assets/portfolio/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@300;400;500&family=Vazirmatn:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --cream:#faf7ef;
-    --navy:#22304d;
-    --ink:#33383f;
-    --gray:#6f7580;
-    --line:#e2ddce;
-    --shadow: rgba(34,48,77,0.10);
-  }
-
-  *{ box-sizing:border-box; }
-
-  html,body{
-    margin:0;
-    padding:0;
-    background:var(--cream);
-    color:var(--ink);
-    font-family:'Inter', sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  body{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    padding:0 6vw 8vh;
-    overflow-x:hidden;
-  }
-
-  .stage{ width:100%; max-width:640px; }
-
-  @keyframes settleIn{
-    from{ opacity:0; transform:translateY(16px); }
-    to{ opacity:1; transform:translateY(0); }
-  }
-
-  .header, .section, .footer{
-    opacity:0;
-    animation-name:settleIn;
-    animation-duration:1s;
-    animation-timing-function:cubic-bezier(.2,.7,.3,1);
-    animation-fill-mode:forwards;
-  }
-
-  /* ---------- sticky header ---------- */
-  .header{
-    position:sticky;
-    top:0;
-    z-index:30;
-    background:var(--cream);
-    padding:9vh 0 22px;
-    text-align:center;
-    animation-delay:0.15s;
-    box-shadow:0 14px 22px -16px rgba(34,48,77,0.16);
-  }
-  .header::after{
-    content:"";
-    position:absolute;
-    left:0; right:0;
-    bottom:-40px;
-    height:40px;
-    background:linear-gradient(to bottom, var(--cream), rgba(250,247,239,0));
-    pointer-events:none;
-  }
-
-  #neuro-strip{
-    display:block;
-    width:100%;
-    height:64px;
-    margin-bottom:6px;
-    touch-action:none;
-  }
-
-  @media (max-width: 640px){
-    #neuro-strip{ height:50px; }
-  }
-
-  .header h1{
-    margin:0;
-    font-family:'Fraunces', serif;
-    font-weight:500;
-    font-size:clamp(1.9rem, 5vw, 2.4rem);
-    letter-spacing:-0.01em;
-  }
-  .header h1 a{
-    color:var(--navy);
-    text-decoration:none;
-    border-bottom:1px solid transparent;
-    transition:border-color 0.3s ease;
-  }
-  .header h1 a:hover{ border-color:var(--line); }
-
-  .header .contact-line{
-    margin:10px 0 0;
-    font-size:0.85rem;
-    color:var(--gray);
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:6px 14px;
-  }
-  .header .contact-line a{
-    color:var(--navy);
-    text-decoration:none;
-    border-bottom:1px solid var(--line);
-    transition:border-color 0.25s ease;
-  }
-  .header .contact-line a:hover{ border-color:var(--navy); }
-
-  .header .download{
-    margin-top:16px;
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:10px;
-  }
-  .header .download a.lang-switch{ background:transparent; box-shadow:none; }
-  .header .download a.lang-switch:hover{ background:var(--navy); color:var(--cream); }
-  .header .download a{
-    display:inline-block;
-    text-decoration:none;
-    color:var(--navy);
-    font-size:0.86rem;
-    font-weight:500;
-    padding:9px 22px;
-    border:1px solid var(--line);
-    background:#ffffff;
-    box-shadow:0 8px 18px -12px var(--shadow);
-    transition:background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
-  }
-  .header .download a:hover{
-    background:var(--navy);
-    color:var(--cream);
-    transform:translateY(-1px);
-  }
-
-  .section{ margin-bottom:38px; }
-  .section-title{
-    font-size:0.7rem;
-    font-weight:500;
-    letter-spacing:0.09em;
-    text-transform:uppercase;
-    color:var(--navy);
-    margin:0 0 14px;
-    padding-bottom:8px;
-    border-bottom:1px solid var(--line);
-  }
-
-  .section p{ margin:0 0 8px; font-size:0.94rem; line-height:1.62; color:var(--ink); font-weight:300; }
-  .section p:last-child{ margin-bottom:0; }
-  .section p strong{ font-weight:500; color:var(--navy); }
-
-  .kv{ display:flex; gap:8px; font-size:0.9rem; margin:0 0 7px; line-height:1.5; }
-  .kv:last-child{ margin-bottom:0; }
-  .kv .k{ color:var(--navy); font-weight:500; min-width:150px; flex-shrink:0; }
-  .kv .v{ color:var(--ink); font-weight:300; }
-
-  .gpa-row{ display:flex; margin-top:6px; }
-  .gpa-item{ flex:1; text-align:center; padding:2px 8px; }
-  .gpa-item + .gpa-item{ border-inline-start:1px solid var(--line); }
-  .gpa-num{ display:block; font-family:'Fraunces', serif; font-size:1.25rem; font-weight:500; color:var(--navy); }
-  .gpa-label{ display:block; margin-top:5px; font-size:0.66rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--gray); }
-
-  ul.plain{ margin:0; padding-inline-start:18px; }
-  ul.plain li{ font-size:0.92rem; line-height:1.6; color:var(--ink); font-weight:300; margin-bottom:6px; }
-  ul.plain li:last-child{ margin-bottom:0; }
-
-  .entry{ padding:12px 0; border-bottom:1px solid var(--line); }
-  .entry:last-child{ border-bottom:none; }
-  .entry-head{ display:flex; justify-content:space-between; gap:14px; align-items:baseline; flex-wrap:wrap; }
-  .entry-title{ font-size:0.94rem; font-weight:500; color:var(--navy); }
-  .entry-date{ font-size:0.8rem; color:var(--gray); white-space:nowrap; }
-  .entry-sub{ font-size:0.84rem; color:var(--gray); margin-top:2px; }
-  .entry-desc{ font-size:0.9rem; color:var(--ink); font-weight:300; line-height:1.6; margin-top:6px; }
-
-  a.link{ color:var(--navy); text-decoration:none; border-bottom:1px solid var(--line); transition:border-color 0.25s ease; }
-  a.link:hover{ border-color:var(--navy); }
-
-  .muted{ color:var(--gray) !important; font-style:italic; font-size:0.85rem !important; }
-
-  .footer{
-    text-align:center;
-    margin-top:36px;
-    animation-delay:1.4s;
-    font-size:0.85rem;
-    color:var(--gray);
-  }
-  .footer b{ color:var(--navy); font-weight:500; }
-  .footer .contact{ margin-top:8px; }
-  .footer .contact a{
-    color:var(--navy);
-    text-decoration:none;
-    border-bottom:1px solid var(--line);
-    padding-bottom:1px;
-    transition:border-color 0.3s ease;
-  }
-  .footer .contact a:hover{ border-color:var(--navy); }
-
-  @media (prefers-reduced-motion: reduce){
-    .header, .section, .footer{
-      animation:none !important;
-      opacity:1 !important;
-      transform:none !important;
-    }
-  }
-
-  .entry-gpa{ font-size:0.8rem; color:var(--gray); margin-top:6px; }
-  .entry-tools{ font-size:0.8rem; color:var(--gray); margin-top:6px; line-height:1.5; }
-  .entry-title a.link{ color:var(--navy); }
-
-  /* ---------- Persian (RTL) ---------- */
-  html[lang="fa"], html[lang="fa"] body{ font-family:'Vazirmatn','Inter',sans-serif; }
-  html[lang="fa"] .header h1{ font-family:'Vazirmatn','Fraunces',serif; font-weight:600; letter-spacing:0; }
-  html[lang="fa"] .section-title{ text-transform:none; letter-spacing:0; font-size:0.84rem; }
-  html[lang="fa"] .muted{ font-style:normal; }
-  html[lang="fa"] .section p, html[lang="fa"] .entry-desc, html[lang="fa"] ul.plain li, html[lang="fa"] .kv{ line-height:1.95; }
-  html[lang="fa"] .entry-sub, html[lang="fa"] .entry-tools{ line-height:1.8; }
-  html[lang="fa"] .footer b{ font-weight:600; }
-  bdi{ unicode-bidi:isolate; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<link href="/assets/portfolio/site.css" rel="stylesheet">
+<script defer src="/assets/portfolio/site.js"></script>
+<script src="/assets/portfolio/neuro.js" defer></script>
 </head>
-<body>
-
-  <div class="stage">
-    <div class="header">
+<body class="resume">
+<main class="stage"><header>
       <canvas id="neuro-strip" aria-hidden="true"></canvas>
-      <h1><a href="https://matnemati.ir">Matin Nemati</a></h1>
-      <div class="contact-line">
+      <h1><a href="/">Matin Nemati</a></h1>
+      <div class="contact-line" dir="ltr">
         <span>Tehran, Iran</span>
         <a href="tel:+989300821831">(+98) 930 082 1831</a>
         <a href="mailto:MatNemati@gmail.com">MatNemati@gmail.com</a>
-        <a href="https://matnemati.ir" target="_blank" rel="noopener">MatNemati.ir</a>
-        <a href="https://www.linkedin.com/in/matnemati" target="_blank" rel="noopener">LinkedIn: MatNemati</a>
+        <a href="/" >MatNemati.ir</a>
+        <a href="https://www.linkedin.com/in/matnemati" target="_blank" rel="noopener">LinkedIn</a>
       </div>
-      <div class="download">
-        <a href="resume.pdf" download>Download PDF</a>
-        <a class="lang-switch" href="fa/" hreflang="fa">مشاهده نسخه فارسی</a>
-      </div>
-    </div>
-
-    <div class="section" style="margin-top:56px;">
-      <div class="section-title">Professional Summary</div>
-      <p>5+ years of experience in education, including teaching, academic advising, mentoring, and educational management.</p>
-      <p>1+ year of academic experience as a data scientist and data analyst.</p>
-      <p>Studied two fields: Electrical Engineering (Neuroscience) and Computer Science (Data Science &amp; AI). Completed several graduate-level courses alongside the undergraduate curriculum, based on academic standing.</p>
-      <p>Interested in data analysis roles across different fields, with a focus on quality and precision of work.</p>
-    </div>
-
-    <div class="section">
-      <div class="section-title">Career Interests</div>
-      <p>Data Scientist, Data Analyst, Business Analyst, Financial Analyst, Research Assistant</p>
-    </div>
-
-    <div class="section">
-      <div class="section-title">Education</div>
-      <div class="entry" style="border-bottom:none;">
+      <div class="download"><a href="/resume/resume.pdf" download="Matin-Nemati-Resume.pdf" type="application/pdf">Download PDF</a></div></header>
+<section id="summary" class="section"><h2 class="section-title">Professional summary</h2>
+<p>5+ years of experience in education, including teaching, mentoring, academic advising and team supervision.</p>
+<p>1+ year of academic experience in data science, statistical analysis and machine learning.</p>
+<p>B.Sc. in Electrical Engineering with a minor in Computer Science and graduate-level coursework in neuroscience and biomedical statistics.</p>
+<p>Interested in applying data science across fields, with an emphasis on accuracy and careful interpretation of results.</p>
+</section>
+<section id="career" class="section"><h2 class="section-title">Career interests</h2>
+<p>Data Scientist · Data Analyst · AI Engineer · Business Analyst · Research Assistant</p>
+</section>
+<section id="education" class="section"><h2 class="section-title">Education</h2>
+<div class="entry" style="border-bottom:none;">
         <div class="entry-head">
           <span class="entry-title">Isfahan University of Technology (IUT)</span>
           <span class="entry-date">Sep. 2022 – Jul. 2026</span>
         </div>
         <div class="entry-sub">B.Sc. in Electrical Engineering (Bioelectricity &amp; Neuroscience)</div>
         <div class="entry-sub">Minor in Computer Science</div>
-        <div class="entry-gpa">GPA: 3.35 / 4.00 overall · 18.02 / 20 final year · 18.43 / 20 major</div>
-      </div>
-    </div>
+        <div class="entry-gpa">GPA: 3.35 / 4.00 overall · 18.02 / 20 final year · 18.33 / 20 major</div>
+      </div><a class="more" href="/academics.html#coursework">View course grades ↗</a>
+</section>
+<section class="section" id="skills"><h2 class="section-title">Skills</h2><dl>
+<dt>Programming</dt><dd>Python (NumPy, pandas, Matplotlib, scikit-learn, OOP), MATLAB and R.
+<small>Placed in the top 100 in each of three Quera contests (Sotoon, Divar, and Code Kitchen). <a href="https://quera.org/profile/MatNemati/activity">128 problems solved ↗</a></small></dd>
+<dt>Data analysis</dt><dd>Data cleaning, exploratory analysis, hypothesis testing, ANOVA, t-tests and regression.</dd>
+<dt>Machine learning</dt><dd>Supervised and unsupervised learning, PCA and the mathematical foundations of machine learning and neural networks.</dd>
+<dt>Signal processing</dt><dd>Digital filtering, spectral analysis and feature extraction for EEG, ECG and EMG.</dd>
+<dt>Neuroscience</dt><dd>Neural modeling, systems neuroscience and computational neuroscience.</dd>
+<dt>Databases &amp; BI</dt><dd>SQL (T-SQL) and Power BI, both at a beginner level.</dd>
+<dt>Tools</dt><dd>Git, LaTeX, Microsoft Office, PSpice, Proteus and basic Linux. </dd><dt>AI tools</dt><dd>LLMs and coding assistants for research, programming, debugging and data analysis.</dd>
+</dl></section>
+<section id="soft-skills" class="section"><h2 class="section-title">Soft Skills</h2>
 
-    <div class="section">
-      <div class="section-title">Skills</div>
-      <div class="kv"><span class="k">Programming</span><span class="v"><a class="link" href="https://quera.org/profile/MatNemati/activity" target="_blank" rel="noopener">Python</a> (NumPy, Pandas, Matplotlib, OOP), MATLAB, R</span></div>
-      <div class="kv"><span class="k">Data Analysis</span><span class="v">Statistical Analysis (Hypothesis Testing, ANOVA, Regression, T-Test), Data Cleaning, EDA</span></div>
-      <div class="kv"><span class="k">Machine Learning</span><span class="v">Supervised &amp; Unsupervised Learning, Neural Networks, Regularization</span></div>
-      <div class="kv"><span class="k">Databases</span><span class="v">SQL (T-SQL), Data Warehouse</span></div>
-      <div class="kv"><span class="k">Business Intelligence</span><span class="v">Power BI</span></div>
-      <div class="kv"><span class="k">Signal Processing</span><span class="v">Digital Signal Processing, EEG, ECG, EMG, Biomedical Signals</span></div>
-      <div class="kv"><span class="k">Neuroscience</span><span class="v">Neural Modeling, Systems and Computational Neuroscience</span></div>
-      <div class="kv"><span class="k">Simulation</span><span class="v">PSpice, Proteus</span></div>
-      <div class="kv"><span class="k">Tools</span><span class="v">Git, Microsoft Office Suite, LaTeX</span></div>
-      <div class="kv"><span class="k">AI Tools</span><span class="v">Hands-on experience with a range of AI tools, including LLM assistants, AI coding assistants, and AI-powered research and data analysis tools</span></div>
-    </div>
-
-    <div class="section">
-      <div class="section-title">Soft Skills</div>
       <p>ISTJ personality, with interests in mountaineering, volleyball, and exploring deep and real-world problems. Also passionate about teaching and knowledge sharing.</p>
       <ul class="plain">
         <li>Problem-Solving</li>
@@ -296,130 +65,39 @@
         <li>Attention to Detail</li>
         <li>Independent Research &amp; Self-Learning</li>
       </ul>
-    </div>
+</section>
+<section class="section" id="research"><h2 class="section-title">Research &amp; signal processing</h2><article id="bcnc" class="poster"><div><h3><a href="/assets/portfolio/bcnc-2026.png">Regional EEG Complexity and Hemodynamic Responses to Working Memory Load: An EEG–fNIRS Study ↗</a></h3><div class="meta">Conference poster · Co-author · 16–18 December 2026</div>
+<p>Babak Aliyari, <strong>Matin Nemati</strong>, Soheil Salmani Safarpour, Shaghayegh Kamyabi, Saba Hosseini, Reyhane Khakbaz Moghaddam and Hasti Mostajeran</p>
+<p>15th Basic and Clinical Neuroscience Congress, Tehran, Iran</p></div>
+<a href="/assets/portfolio/bcnc-2026.png" class="evidence"><img src="/assets/portfolio/bcnc-2026.png" width="1280" height="853" loading="lazy" alt="Open the full BCNC 2026 research poster"></a></article><article id="nback"><h3><a href="/memory-n-back/mse-sample-entropy/">Working memory and EEG entropy in an N-back task <span aria-hidden="true" class="arrow">↗</span></a></h3><div class="meta">2026 · Python · Independent analysis following NeuroCONNECT</div><p>I examined EEG and fNIRS data from 26 adults across 0-, 2- and 3-back conditions. Session-level frontal EEG entropy decreased with load. I excluded undefined event-level estimates at the coarsest scale.</p></article>
+<article><h3><a href="https://github.com/MatNemati/undergrad-projects/tree/main/project-02-emg-signal-classification">EMG classification of wrist and arm movements <span aria-hidden="true" class="arrow">↗</span></a></h3><div class="meta">Fall 2024 · MATLAB</div><p>I filtered 20 recordings and classified 200 one-second segments. My KNN implementation matched MATLAB’s built-in classifier at 85% accuracy in five-fold cross-validation across segments.</p></article>
+<article><h3><a href="https://github.com/MatNemati/undergrad-projects/tree/main/project-05-speaker-recognition">Speaker recognition <span aria-hidden="true" class="arrow">↗</span></a></h3><div class="meta">Spring 2026 · MATLAB</div><p>I inspected spectra and spectrograms, extracted MFCC and pitch features and compared KNN and SVM classifiers on 1,500 test clips from five speakers.</p></article>
+<article><h3>Quantum Phenomena in Biological Systems: Implications for Brain Function</h3><div class="meta">Fall 2025 · B.Sc. thesis · Isfahan University of Technology</div><p>I reviewed theoretical models and experimental evidence for quantum phenomena in the nervous system, focusing on their biophysical feasibility.</p></article>
+</section>
+<section class="section" id="data"><h2 class="section-title">Data science &amp; analytics</h2><article id="sales"><h3><a href="/projects/sales-dashboard/">Sales analytics dashboard <span aria-hidden="true" class="arrow">↗</span></a></h3><div class="meta">Interactive demo · Sample retail data</div><p>Compare revenue, traffic and conversion across online and in-store sales. Filter orders by channel and status to see which transactions contribute to the totals.</p></article>
+<article><h3><a href="https://github.com/MatNemati/undergrad-projects/tree/main/project-03-human-activity-recognition">Human activity recognition <span aria-hidden="true" class="arrow">↗</span></a></h3><div class="meta">Spring 2026 · Python, scikit-learn, pandas</div><p>I reduced 561 features to 102 principal components while retaining 95% of the variance. Of six classifiers, a tuned SVM performed best, with 94.1% accuracy on 2,947 samples from participants held out of training.</p></article>
+<article><h3><a href="https://github.com/MatNemati/undergrad-projects/tree/main/project-04-sleep-hrv-analysis">Sleep and heart rate variability <span aria-hidden="true" class="arrow">↗</span></a></h3><div class="meta">Spring 2026 · R, tidyverse, car, lmtest</div><p>I used multiple regression to examine sleep and autonomic activity. Only 336 of 747 records were complete, so I examined model assumptions and flagged potential selection bias.</p></article>
+</section>
+<section class="section" id="product"><h2 class="section-title">Business &amp; product</h2><article id="coapt"><h3><a href="https://coapt.ir/">Coapt Academy <span aria-hidden="true" class="arrow">↗</span></a></h3><div class="meta">Education platform · <a href="https://coapt.ir/">coapt.ir</a></div><p>While advising students, I saw how easily a weekly plan could fall out of step with actual study time. I designed weekly schedules and daily reports, including rules for breaks, reviews and sessions that cross midnight.</p></article>
+<article id="cortense"><h3>Cortense</h3><div class="meta">Wearable EEG for sleep monitoring · Proposal submitted to Iran AI Factory</div><p>I proposed a one- or two-channel EEG headband to compare sleep patterns with a personal baseline. The plan starts with sleep staging on public datasets and checks for movement and noise. I outlined a three-month prototype schedule and budget covering live recordings, signal analysis and a reporting dashboard.</p></article>
 
-    <div class="section">
-      <div class="section-title">Professional &amp; Teaching Experience</div>
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title">Data Scientist &amp; Data Analyst (Academic)</span>
-          <span class="entry-date">1+ year</span>
-        </div>
-        <div class="entry-sub">Academic experience outside industry</div>
-        <div class="entry-desc">Applied statistical analysis, machine learning, and signal processing to real datasets, supported by a strong mathematical background. This work includes the projects listed under Research Experience &amp; Projects.</div>
-      </div>
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title">Mathematics, Physics, Python &amp; Artificial Intelligence Instructor</span>
-          <span class="entry-date">2020 – 2026</span>
-        </div>
-        <div class="entry-desc">Taught and mentored more than 100 students while designing structured study plans and problem-solving strategies.</div>
-        <div class="entry-desc">Taught artificial intelligence courses at training institutes and centers (Tehran).</div>
-      </div>
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title">Programming &amp; Artificial Intelligence Instructor</span>
-          <span class="entry-date">2026</span>
-        </div>
-        <div class="entry-sub">Technical and vocational training institutes — Tehran</div>
-        <div class="entry-desc">Teaching programming and artificial intelligence courses.</div>
-      </div>
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title">Educational Team Lead &amp; Academic Advisor</span>
-          <span class="entry-date">2021 – 2025</span>
-        </div>
-        <div class="entry-desc">Started as an academic advisor at Heyva Group in 2021, and later led multiple educational teams between 2023 and 2025, providing academic planning and student guidance.</div>
-      </div>
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title">Teaching Assistant (Python) &amp; Programming Mentor</span>
-          <span class="entry-date">2022</span>
-        </div>
-        <div class="entry-sub">Isfahan University of Technology</div>
-        <div class="entry-desc">Teaching assistant for undergraduate students, mentoring in programming, debugging, and problem-solving.</div>
-      </div>
-    </div>
+</section>
+<section class="section" id="programming"><h2 class="section-title">Programming</h2><article id="financial-tracker"><h3><a href="https://github.com/MatNemati/undergrad-projects/tree/main/project-01-financial-tracker">Financial Tracker <span aria-hidden="true" class="arrow">↗</span></a></h3><div class="meta">Fall 2021 · Python, Tkinter</div><p>I built a desktop app for recording transactions, selecting dates on a calendar, validating entries and saving records locally.</p></article></section>
+<section class="section" id="experience"><h2 class="section-title">Professional &amp; teaching experience</h2><article><h3>Mathematics, physics, Python and AI instructor</h3><div class="meta">2020–2026</div><p>I taught and mentored over 100 students. In 2026, I also taught programming and AI at technical and vocational training institutes in Tehran.</p></article>
+<article><h3>Academic advising team supervisor</h3><div class="meta">2023–2025 · Independent team</div><p>I supervised around 15 academic advisors, each working with approximately 30 students.</p></article>
+<article><h3>Python teaching assistant and programming mentor</h3><div class="meta">2022 · Isfahan University of Technology</div><p>I ran classes and problem-solving workshops, designed and graded exercises and helped students debug their code.</p></article>
+<article><h3><a href="https://www.heyvagroup.com/">Academic advisor <span aria-hidden="true" class="arrow">↗</span></a></h3><div class="meta">2021 · Heyva Group</div><p>I worked with students to set priorities and develop individual study plans.</p></article>
+</section>
+<section class="section" id="credentials"><h2 class="section-title">Certificates &amp; coursework</h2><article class="credential"><div><h3>NeuroCONNECT Summer School in Computational Neuroscience</h3><p>CONNECT · August 2026 · 128 hours of tutorials and project work</p><a class="verify" href="https://lets-connect.org/cert.html?id=NC2026-8XVY-JWK3">Verify credential ↗</a></div><a class="evidence" href="/assets/portfolio/neuroconnect-2026.jpg"><img loading="lazy" src="/assets/portfolio/neuroconnect-2026.jpg" alt="Open neuroconnect 2026 certificate"></a></article>
+<article class="credential"><div><h3>Machine Learning (Python) for Neuroscience Practical Course</h3><p>Udemy · July 2025</p><a class="verify" href="https://www.udemy.com/certificate/UC-43ace4c2-c366-432b-9d87-bad6caa02ca6/">Verify credential ↗</a></div><a class="evidence" href="/assets/portfolio/udemy-ml-neuroscience.jpg"><img loading="lazy" src="/assets/portfolio/udemy-ml-neuroscience.jpg" alt="Open udemy ml neuroscience certificate"></a></article>
+<article class="credential"><div><h3>Signal Processing (Python) for Neuroscience Practical Course</h3><p>Udemy · June 2025</p><a class="verify" href="https://www.udemy.com/certificate/UC-d1abbb31-966f-4d66-b8e5-33b407f018e9/">Verify credential ↗</a></div><a class="evidence" href="/assets/portfolio/udemy-signal-processing.jpg"><img loading="lazy" src="/assets/portfolio/udemy-signal-processing.jpg" alt="Open udemy signal processing certificate"></a></article>
+<article class="credential"><div><h3>Comprehensive Course on the Principles of Neuroscience</h3><p>School of Cognitive Sciences, IPM · 2024 · Attendance<br>One of three participants recognized in a cohort of 200.</p></div><a class="evidence" href="/assets/portfolio/ipm-neuroscience.png"><img loading="lazy" src="/assets/portfolio/ipm-neuroscience.png" alt="Open ipm neuroscience certificate"></a></article>
+<article class="credential"><div><h3>Trustworthiness in Deep Learning</h3><p>Sharif University of Technology · Department of Computer Engineering · 2024 · 18 hours of coursework</p></div></article>
+<article class="credential"><div><h3>9th Iranian International Congress on Brain Mapping</h3><p>Conference attendance · Tehran · October 2026 · 25 hours</p></div><a class="evidence" href="/assets/portfolio/brain-mapping-2026.jpg"><img loading="lazy" src="/assets/portfolio/brain-mapping-2026.jpg" alt="Open brain mapping 2026 certificate"></a></article>
+</section>
+<section class="section" id="interests"><h2 class="section-title">Research interests</h2><p>Translational, clinical and computational neuroscience, biomedical devices, statistical inference, business and management, financial analysis and emerging technologies.</p></section>
+<section id="references" class="section"><h2 class="section-title">References</h2>
 
-    <div class="section">
-      <div class="section-title">Certifications, Academic Background &amp; Selected Coursework</div>
-      <p>For detailed information about my academic background, academic transcripts, certifications, and completed coursework, please visit my <a class="link" href="https://matnemati.ir/academics" target="_blank" rel="noopener">Academic Portfolio</a>.</p>
-    </div>
-
-    <div class="section">
-      <div class="section-title">Research Interests</div>
-      <ul class="plain">
-        <li>Neuroscience (Clinical &amp; Computational)</li>
-        <li>Neuro &amp; Biomedical Devices</li>
-        <li>Emerging Technologies</li>
-        <li>Statistical Inference</li>
-        <li>Data Analysis</li>
-        <li>Financial Markets</li>
-        <li>Business Management &amp; Organizational Leadership</li>
-        <li>Financial Analysis</li>
-      </ul>
-    </div>
-
-    <div class="section">
-      <div class="section-title">Research Experience &amp; Projects</div>
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title">Quantum Phenomena in Biological Systems: Implications for Brain Function</span>
-          <span class="entry-date">B.Sc. Thesis — Fall 2025</span>
-        </div>
-        <div class="entry-sub">Isfahan University of Technology</div>
-        <div class="entry-desc">Conducted a systematic and critical review of theoretical models and experimental evidence investigating the possible role of quantum phenomena in the brain and nervous system, with emphasis on their biophysical feasibility and functional implications.</div>
-      </div>
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title"><a class="link" href="https://github.com/MatNemati/undergrad-projects/tree/main/project-03-human-activity-recognition" target="_blank" rel="noopener">Human Activity Recognition</a></span>
-          <span class="entry-date">Spring 2026 · Python</span>
-        </div>
-        <div class="entry-sub">Machine Learning course</div>
-        <div class="entry-desc">Applied dimensionality reduction and unsupervised clustering (PCA, K-Means, GMM) to human activity data, then compared six classifiers tuned with grid search and cross-validation.</div>
-        <div class="entry-tools">Tools: Jupyter, scikit-learn, pandas, matplotlib, seaborn</div>
-      </div>
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title"><a class="link" href="https://github.com/MatNemati/undergrad-projects/tree/main/project-04-sleep-hrv-analysis" target="_blank" rel="noopener">Sleep and Autonomic Nervous System Activity (HRV)</a></span>
-          <span class="entry-date">Spring 2026 · R</span>
-        </div>
-        <div class="entry-sub">Statistical Analysis of Biomedical Data course</div>
-        <div class="entry-desc">Modeled the relationship between sleep and autonomic activity using multiple linear regression with backward selection, assumption checking, and missing-data handling on multimodal data with mixed variable types.</div>
-        <div class="entry-tools">Tools: R, tidyverse, car, lmtest</div>
-      </div>
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title"><a class="link" href="https://github.com/MatNemati/undergrad-projects/tree/main/project-05-speaker-recognition" target="_blank" rel="noopener">Speaker Recognition</a></span>
-          <span class="entry-date">Spring 2026 · MATLAB</span>
-        </div>
-        <div class="entry-sub">Digital Signal Processing Lab</div>
-        <div class="entry-desc">Built a speaker recognition pipeline with speech preprocessing, MFCC and pitch features, FFT and spectrogram analysis, and KNN and SVM classification.</div>
-        <div class="entry-tools">Tools: MATLAB, Audio Toolbox, Signal Processing Toolbox, Statistics and Machine Learning Toolbox</div>
-      </div>
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title"><a class="link" href="https://github.com/MatNemati/undergrad-projects/tree/main/project-02-emg-signal-classification" target="_blank" rel="noopener">EMG Signal Classification: Wrist vs. Arm</a></span>
-          <span class="entry-date">Fall 2024 · MATLAB</span>
-        </div>
-        <div class="entry-sub">Biosignal Lab</div>
-        <div class="entry-desc">Classified EMG signals using signal filtering, feature extraction, and a KNN classifier implemented from scratch, evaluated with cross-validation.</div>
-        <div class="entry-tools">Tools: MATLAB, Signal Processing Toolbox, Statistics and Machine Learning Toolbox</div>
-      </div>
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title"><a class="link" href="https://github.com/MatNemati/undergrad-projects/tree/main/project-01-financial-tracker" target="_blank" rel="noopener">Financial Tracker</a></span>
-          <span class="entry-date">Fall 2021 · Python</span>
-        </div>
-        <div class="entry-sub">Fundamentals of Computer and Programming course</div>
-        <div class="entry-desc">Developed a desktop financial tracking application with a Tkinter GUI, calendar-based date input, file handling, input validation, and exception handling.</div>
-        <div class="entry-tools">Tools: Tkinter, tkcalendar, datetime</div>
-      </div>
-      <p style="margin-top:10px;" class="muted">Selected projects only. Code and the full list are available in the <a class="link" href="https://github.com/MatNemati/undergrad-projects" target="_blank" rel="noopener">GitHub repository</a>.</p>
-    </div>
-
-    <div class="section">
-      <div class="section-title">References</div>
       <div class="entry">
         <div class="entry-title">Dr. Sayed Jalal Zahabi</div>
         <div class="entry-sub">Assistant Professor, Department of Electrical and Computer Engineering — Isfahan University of Technology</div>
@@ -432,116 +110,9 @@
         <div class="entry-desc">Supervisor of my B.Sc. thesis.</div>
         <div class="entry-desc">Links: <a class="link" href="https://scholar.google.com/citations?user=VxT2--QAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>, <a class="link" href="https://people.iut.ac.ir/en/zhfirouzeh" target="_blank" rel="noopener">Faculty Profile</a> · Email: <a class="link" href="mailto:zhfirouzeh@iut.ac.ir">zhfirouzeh@iut.ac.ir</a></div>
       </div>
-    </div>
-
-    <div class="footer">
-      <div>Usually going by <b>MatNemati</b> across platforms</div>
-      <div class="contact"><a href="mailto:MatNemati@gmail.com">MatNemati@gmail.com</a></div>
-    </div>
-
-  </div>
-
-<script>
-(function(){
-  var canvas = document.getElementById('neuro-strip');
-  var ctx = canvas.getContext('2d');
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var NAVY = '34,48,77';
-  var W, H, nodes = [], edges = [];
-  var pointer = null;
-  var startTime = performance.now();
-
-  // Built ONCE from the strip's size at load time -- there is no resize
-  // listener, so nothing regenerates or jumps while scrolling.
-  function build(){
-    var rect = canvas.getBoundingClientRect();
-    W = rect.width;
-    H = rect.height;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-
-    // deterministic layout (pure math, no Math.random) -- dense and wide
-    nodes = [];
-    var count = Math.max(24, Math.round(W / 24));
-    for (var i = 0; i < count; i++){
-      var t = i / count;
-      var x = t * W + Math.sin(i * 12.9898) * (W / count) * 0.5;
-      var y = H/2 + Math.sin(i * 2.13 + i*i*0.017) * (H * 0.4);
-      nodes.push({ x: x, y: Math.max(4, Math.min(H-4, y)), phase: (i * 0.9) % 6.28 });
-    }
-    edges = [];
-    var maxDist = Math.max(30, (W / count) * 2.3);
-    for (var i = 0; i < nodes.length; i++){
-      for (var j = i+1; j < nodes.length; j++){
-        var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
-        if (Math.hypot(dx,dy) < maxDist) edges.push([i,j]);
-      }
-    }
-  }
-
-  function distToSegment(px,py, ax,ay, bx,by){
-    var dx = bx-ax, dy = by-ay;
-    var len2 = dx*dx+dy*dy;
-    var t = len2 ? ((px-ax)*dx + (py-ay)*dy) / len2 : 0;
-    t = Math.max(0, Math.min(1, t));
-    var cx = ax + t*dx, cy = ay + t*dy;
-    return Math.hypot(px-cx, py-cy);
-  }
-
-  function draw(now){
-    var t = (now - startTime) / 1000;
-    ctx.clearRect(0,0,W,H);
-
-    for (var i=0;i<edges.length;i++){
-      var a = nodes[edges[i][0]], b = nodes[edges[i][1]];
-      var base = 0.16 + 0.18 * (0.5 + 0.5*Math.sin(t*0.6 + a.phase));
-      var hl = 0;
-      if (pointer){
-        var d = distToSegment(pointer.x,pointer.y, a.x,a.y, b.x,b.y);
-        if (d < 32) hl = (1 - d/32) * 0.55;
-      }
-      ctx.strokeStyle = 'rgba(' + NAVY + ',' + Math.min(1, base + hl) + ')';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(b.x, b.y);
-      ctx.stroke();
-    }
-
-    for (var i=0;i<nodes.length;i++){
-      var n = nodes[i];
-      var base = 0.35 + 0.35 * (0.5 + 0.5*Math.sin(t*0.6 + n.phase));
-      var hl = 0;
-      if (pointer){
-        var d = Math.hypot(pointer.x-n.x, pointer.y-n.y);
-        if (d < 26) hl = (1 - d/26) * 0.65;
-      }
-      var a = Math.min(1, base + hl);
-      ctx.beginPath();
-      ctx.fillStyle = 'rgba(' + NAVY + ',' + a + ')';
-      ctx.arc(n.x, n.y, hl > 0.2 ? 2.4 : 1.7, 0, Math.PI*2);
-      ctx.fill();
-    }
-
-    requestAnimationFrame(draw);
-  }
-
-  function getPos(e){
-    var rect = canvas.getBoundingClientRect();
-    var p = (e.touches ? e.touches[0] : e);
-    return { x: p.clientX - rect.left, y: p.clientY - rect.top };
-  }
-
-  canvas.addEventListener('mousemove', function(e){ pointer = getPos(e); });
-  canvas.addEventListener('mouseleave', function(){ pointer = null; });
-  canvas.addEventListener('touchstart', function(e){ pointer = getPos(e); }, {passive:true});
-  canvas.addEventListener('touchmove', function(e){ pointer = getPos(e); }, {passive:true});
-  canvas.addEventListener('touchend', function(){ pointer = null; });
-
-  build();
-  requestAnimationFrame(draw);
-})();
-</script>
+</section>
+</main>
+<footer id="contact"><div><a href="/">Matin Nemati</a> <span>·</span> <a href="/resume/">Resume</a> <span>·</span> <a href="/academics.html">Academics</a> <span>·</span> <a href="/projects/">Projects</a></div>
+<a href="mailto:MatNemati@gmail.com">MatNemati@gmail.com</a></footer>
 </body>
 </html>
